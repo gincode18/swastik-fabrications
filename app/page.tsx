@@ -11,6 +11,16 @@ import {
   Ruler,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
+import {
+  CountUpLabel,
+  HeroTitle,
+  HeroVideo,
+  KineticBand,
+  MediaReveal,
+  MotionLayer,
+  ParallaxMedia,
+  Reveal,
+} from "@/components/motion-effects";
 import { process, reasons, solutions } from "@/lib/site-content";
 
 function SectionLabel({ index, children }: { index: string; children: React.ReactNode }) {
@@ -28,18 +38,12 @@ export default function Home() {
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
+      <MotionLayer />
       <SiteHeader />
 
       <main id="main-content">
         <section id="top" className="hero-section" aria-labelledby="hero-title">
-          <Image
-            src="/4.jpeg"
-            alt="Wide exterior facade of a completed banquet hall beside a landscaped lawn"
-            fill
-            loading="eager"
-            sizes="100vw"
-            className="object-cover object-center"
-          />
+          <HeroVideo />
           <div className="hero-scrim" aria-hidden="true" />
           <div className="site-shell relative z-10 flex min-h-[calc(100svh-5rem)] flex-col justify-between py-8 text-white lg:min-h-[calc(100svh-6rem)] lg:py-12">
             <div className="flex items-center justify-between gap-6">
@@ -51,22 +55,22 @@ export default function Home() {
 
             <div className="grid items-end gap-10 lg:grid-cols-12">
               <div className="lg:col-span-9 xl:col-span-8">
-                <h1 id="hero-title" className="display-title max-w-5xl text-balance">
-                  Structures built for <em>grand celebrations.</em>
-                </h1>
-                <p className="mt-6 max-w-2xl text-base leading-7 text-white/82 sm:text-lg sm:leading-8">
-                  Swastik Fabrications designs, fabricates, and installs the engineered structures behind banquet halls,
-                  wedding venues, and ambitious event spaces.
-                </p>
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <Link className="button-light" href="#contact">
-                    Discuss your project
-                    <ArrowUpRight aria-hidden="true" />
-                  </Link>
-                  <Link className="button-ghost-light" href="#projects">
-                    Explore our work
-                    <ArrowDown aria-hidden="true" />
-                  </Link>
+                <HeroTitle />
+                <div className="hero-intro">
+                  <p className="mt-6 max-w-2xl text-base leading-7 text-white/82 sm:text-lg sm:leading-8">
+                    Swastik Fabrications designs, fabricates, and installs the engineered structures behind banquet halls,
+                    wedding venues, and ambitious event spaces.
+                  </p>
+                  <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                    <Link className="button-light magnetic" href="#contact">
+                      Discuss your project
+                      <ArrowUpRight aria-hidden="true" />
+                    </Link>
+                    <Link className="button-ghost-light magnetic" href="#projects">
+                      Explore our work
+                      <ArrowDown aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
               </div>
 
@@ -95,6 +99,8 @@ export default function Home() {
           </div>
         </section>
 
+        <KineticBand />
+
         <section id="solutions" className="section-pad bg-canvas scroll-mt-24">
           <div className="site-shell">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
@@ -112,10 +118,11 @@ export default function Home() {
 
             <div className="mt-16 divide-y divide-line border-y border-line">
               {solutions.map((solution) => (
-                <article key={solution.title} className="solution-row group">
-                  <div className="solution-image">
+                <Reveal key={solution.title} distance={72}>
+                <article className="solution-row group">
+                  <MediaReveal className="solution-image">
                     <Image src={solution.image} alt={solution.alt} fill sizes="(max-width: 1024px) 100vw, 42vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.025]" />
-                  </div>
+                  </MediaReveal>
                   <div className="grid content-between gap-10 py-8 lg:py-10">
                     <div>
                       <span className="eyebrow text-brass">{solution.index}</span>
@@ -137,6 +144,7 @@ export default function Home() {
                     <ArrowUpRight aria-hidden="true" />
                   </Link>
                 </article>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -157,11 +165,15 @@ export default function Home() {
 
             <div className="mt-16 grid gap-4 lg:grid-cols-12 lg:grid-rows-2">
               <figure className="relative min-h-[30rem] overflow-hidden lg:col-span-7 lg:row-span-2">
-                <Image src="/3.jpeg" alt="Spacious banquet hall interior with dining furniture and sculptural illuminated ceiling decor" fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover" />
+                <ParallaxMedia className="absolute inset-0">
+                  <Image src="/3.jpeg" alt="Spacious banquet hall interior with dining furniture and sculptural illuminated ceiling decor" fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover" />
+                </ParallaxMedia>
                 <figcaption className="image-caption">Completed venue · spatial scale</figcaption>
               </figure>
               <figure className="relative min-h-64 overflow-hidden lg:col-span-5">
-                <Image src="/2.jpeg" alt="Illuminated geometric ceiling installation with intricate cutwork panels" fill sizes="(max-width: 1024px) 100vw, 42vw" className="object-cover object-top" />
+                <ParallaxMedia className="absolute inset-0">
+                  <Image src="/2.jpeg" alt="Illuminated geometric ceiling installation with intricate cutwork panels" fill sizes="(max-width: 1024px) 100vw, 42vw" className="object-cover object-top" />
+                </ParallaxMedia>
                 <figcaption className="image-caption">Fabricated detail · ceiling geometry</figcaption>
               </figure>
               <div className="flex min-h-64 flex-col justify-between border border-white/15 p-7 lg:col-span-5 lg:p-9">
@@ -193,7 +205,9 @@ export default function Home() {
 
             <div className="mt-16 grid gap-5 lg:grid-cols-12">
               <figure className="project-figure min-h-[30rem] lg:col-span-8 lg:min-h-[42rem]">
-                <Image src="/5.jpeg" alt="Completed banquet hall arranged for an event beneath large illuminated ceiling installations" fill sizes="(max-width: 1024px) 100vw, 66vw" className="object-cover" />
+                <ParallaxMedia className="absolute inset-0">
+                  <Image src="/5.jpeg" alt="Completed banquet hall arranged for an event beneath large illuminated ceiling installations" fill sizes="(max-width: 1024px) 100vw, 66vw" className="object-cover" />
+                </ParallaxMedia>
                 <figcaption className="project-meta">
                   <span>Completed venue</span>
                   <span>[PROJECT NAME] · [LOCATION]</span>
@@ -201,11 +215,15 @@ export default function Home() {
               </figure>
               <div className="grid gap-5 lg:col-span-4">
                 <figure className="project-figure min-h-[21rem]">
-                  <Image src="/1.jpeg" alt="Ornate arched venue entrance lined with chandeliers and floral arrangements" fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover" />
+                  <ParallaxMedia className="absolute inset-0">
+                    <Image src="/1.jpeg" alt="Ornate arched venue entrance lined with chandeliers and floral arrangements" fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover" />
+                  </ParallaxMedia>
                   <figcaption className="project-meta"><span>Arrival experience</span><span>Interior detail</span></figcaption>
                 </figure>
                 <figure className="project-figure min-h-[21rem]">
-                  <Image src="/2.jpeg" alt="Close view of an illuminated geometric ceiling installation with intricate patterned panels" fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover object-top" />
+                  <ParallaxMedia className="absolute inset-0">
+                    <Image src="/2.jpeg" alt="Close view of an illuminated geometric ceiling installation with intricate patterned panels" fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover object-top" />
+                  </ParallaxMedia>
                   <figcaption className="project-meta"><span>Ceiling installation</span><span>Fabricated detail</span></figcaption>
                 </figure>
               </div>
@@ -224,8 +242,12 @@ export default function Home() {
             <div className="divide-y divide-line border-t border-line lg:col-span-7 lg:col-start-6">
               {reasons.map((reason, index) => (
                 <div key={reason} className="flex min-h-20 items-center gap-5 py-5">
-                  <span className="font-display text-2xl text-brass">{String(index + 1).padStart(2, "0")}</span>
-                  <p className="text-base font-semibold tracking-[-0.02em] text-ink sm:text-lg">{reason}</p>
+                  <CountUpLabel delay={index * 0.05}>
+                    <span className="font-display text-2xl text-brass">{String(index + 1).padStart(2, "0")}</span>
+                  </CountUpLabel>
+                  <Reveal delay={index * 0.05} distance={18}>
+                    <p className="text-base font-semibold tracking-[-0.02em] text-ink sm:text-lg">{reason}</p>
+                  </Reveal>
                 </div>
               ))}
             </div>

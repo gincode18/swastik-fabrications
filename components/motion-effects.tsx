@@ -65,11 +65,27 @@ export function MotionLayer() {
 
 export function HeroVideo() {
   const ref = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
   const scale = useTransform(scrollYProgress, [0, 1], [1.04, 1.14]);
   const opacity = useTransform(scrollYProgress, [0, 0.82, 1], [1, 0.78, 0.5]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (reduceMotion) {
+      video.pause();
+      video.currentTime = 0;
+      return;
+    }
+
+    void video.play().catch(() => {
+      // Autoplay may be blocked by browser policy; the poster remains visible.
+    });
+  }, [reduceMotion]);
 
   return (
     <motion.div
@@ -80,9 +96,9 @@ export function HeroVideo() {
       transition={{ duration: 1.35, ease }}
     >
       <motion.video
+        ref={videoRef}
         className="hero-video"
         style={reduceMotion ? undefined : { y, scale, opacity }}
-        autoPlay={!reduceMotion}
         muted
         loop
         playsInline
@@ -127,13 +143,28 @@ export function Reveal({
   className,
   delay = 0,
   distance = 48,
+  immediate = false,
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
   distance?: number;
+  immediate?: boolean;
 }) {
   const reduceMotion = useReducedMotion();
+
+  if (immediate) {
+    return (
+      <motion.div
+        className={className}
+        initial={reduceMotion ? false : { opacity: 0, y: distance }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.82, delay, ease }}
+      >
+        {children}
+      </motion.div>
+    );
+  }
 
   return (
     <motion.div

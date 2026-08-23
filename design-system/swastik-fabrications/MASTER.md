@@ -68,10 +68,14 @@ Primary text and actions must maintain WCAG AA contrast. Brass is an accent, not
 
 ## Motion
 
-- Low-motion posture: opacity/translate reveals and tactile hover only.
-- 180–500ms durations depending on distance.
-- Never animate layout dimensions.
-- All non-essential motion disabled with `prefers-reduced-motion: reduce`.
+- **Cinematic, not chaotic:** motion carries the venue story from exterior scale into interior transformation.
+- Hero uses a 29-second, silent, web-optimized showreel derived from the supplied project video; the original remains untouched.
+- Framer Motion powers masked hero entrances, kinetic typography, scroll progress, editorial reveals, media parallax, and the marquee.
+- Primary conversion copy and CTAs must remain visible without hydration; animation is progressive enhancement.
+- 180–1,150ms durations depending on distance, using transform/opacity/clip-path only.
+- Desktop may use a subtle decorative cursor halo; touch devices retain normal touch behavior.
+- Never animate layout dimensions or block input.
+- `prefers-reduced-motion: reduce` pauses the hero video at its poster frame and disables marquee, parallax, cursor, and reveal motion.
 
 ## Responsive and accessibility rules
 
