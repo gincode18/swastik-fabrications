@@ -313,6 +313,11 @@
     transform-origin: center;
   }
 
+  .hero-still {
+    filter: saturate(0.62) brightness(0.42) contrast(1.08);
+    transform: scale(1.015);
+  }
+
   .hero-video {
     position: absolute;
     inset: -8% 0;
@@ -634,6 +639,16 @@
 
   .hero-section {
     min-height: calc(100svh - 6rem);
+  }
+
+  .hero-video-wrap {
+    top: 50%;
+    bottom: auto;
+    inset-inline: max(7vw, calc((100% - 68rem) / 2));
+    aspect-ratio: 16 / 9;
+    translate: 0 -50%;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    box-shadow: 0 40px 100px rgb(0 0 0 / 0.35);
   }
 
   .solution-row {

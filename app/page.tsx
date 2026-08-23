@@ -43,6 +43,15 @@ export default function Home() {
 
       <main id="main-content">
         <section id="top" className="hero-section" aria-labelledby="hero-title">
+          <Image
+            src="/4.jpeg"
+            alt=""
+            fill
+            loading="eager"
+            sizes="100vw"
+            className="hero-still object-cover"
+            aria-hidden="true"
+          />
           <HeroVideo />
           <div className="hero-scrim" aria-hidden="true" />
           <div className="site-shell relative z-10 flex min-h-[calc(100svh-5rem)] flex-col justify-between py-8 text-white lg:min-h-[calc(100svh-6rem)] lg:py-12">
